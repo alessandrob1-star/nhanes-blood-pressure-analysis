@@ -29,8 +29,8 @@ clinical measurements. Each method is presented in three steps:
 2. **Inference.** Is mean systolic blood pressure different between smokers and non-smokers?
 3. **Linear regression.** How much of the variation in systolic blood pressure is explained by
    age, BMI and sex?
-4. **Logistic regression.** Can hypertension be classified from age, BMI, waist circumference,
-   sex and smoking status?
+4. **Logistic regression.** Can hypertension be classified from age, BMI, sex and smoking
+   status?
 
 ## Data
 
