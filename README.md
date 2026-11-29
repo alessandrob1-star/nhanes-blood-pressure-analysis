@@ -80,7 +80,11 @@ python -m venv .venv
 python -m pip install -r requirements.txt
 ```
 
-Instructions for downloading the data will be added together with the download script.
+Download the NHANES data files (about 6 MB) into `data/raw/`:
+
+```bash
+python scripts/download_data.py
+```
 
 ## Data citation
 
