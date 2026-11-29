@@ -13,6 +13,10 @@ clinical measurements. Each method is presented in three steps:
 3. **A check against a standard library** (SciPy or scikit-learn), followed by an interpretation
    of the results and their limits.
 
+## Context
+
+This is a personal project that applies the topics of the course COMP-2001 Foundational Mathematics (B.Sc. Computer Science, Open Institute of Technology) to real public health data: probability, statistical inference, linear algebra and regression.
+
 ## Tools
 
 - **Python** with **Jupyter** notebooks
