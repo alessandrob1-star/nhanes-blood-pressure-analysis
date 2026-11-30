@@ -30,7 +30,8 @@ This is a personal project that applies the topics of the course COMP-2001 Found
 
 1. **Probability.** How does the probability of hypertension change between adults with
    obesity (BMI ≥ 30) and adults with a normal BMI?
-2. **Inference.** Is mean systolic blood pressure different between smokers and non-smokers?
+2. **Inference.** Does mean systolic blood pressure increase with smoking intensity
+   (non-smokers, occasional smokers, daily smokers)?
 3. **Linear regression.** How much of the variation in systolic blood pressure is explained by
    age, BMI and sex?
 4. **Logistic regression.** Can hypertension be classified from age, BMI, sex and smoking
@@ -44,7 +45,7 @@ National Center for Health Statistics (NCHS).
 | File | Content |
 |---|---|
 | `DEMO_L` | Demographics (age, sex) |
-| `BMX_L` | Body measures (BMI, waist circumference) |
+| `BMX_L` | Body measures (BMI) |
 | `BPXO_L` | Blood pressure, three oscillometric readings |
 | `SMQ_L` | Smoking questionnaire |
 | `BPQ_L` | Blood pressure and cholesterol questionnaire |
@@ -58,6 +59,8 @@ CDC website by a script (see [Setup](#setup)).
 - **Survey design.** NHANES uses a complex, multistage sampling design. Unless stated
   otherwise, results describe the analysed sample and are not weighted estimates for the U.S.
   population.
+- **Blood pressure value.** Systolic and diastolic blood pressure are the mean of the
+  2nd and 3rd readings; participants without both readings are excluded.
 - **Hypertension definition.** The definition used is stated explicitly in the notebook.
 - **Not medical advice.** This project is a statistical exercise and does not provide clinical
   guidance.
