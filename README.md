@@ -49,6 +49,7 @@ National Center for Health Statistics (NCHS).
 | `BPXO_L` | Blood pressure, three oscillometric readings |
 | `SMQ_L` | Smoking questionnaire |
 | `BPQ_L` | Blood pressure and cholesterol questionnaire |
+| `COT_L` | Serum cotinine, an objective biomarker of nicotine exposure |
 
 The raw data files are **not stored in this repository**. They are downloaded directly from the
 CDC website by a script (see [Setup](#setup)).
