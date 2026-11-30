@@ -14,10 +14,11 @@ BASE_URL = "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2021/DataFiles"
 
 FILES = {
     "DEMO_L": "Demographics (age, sex)",
-    "BMX_L": "Body measures (BMI, waist circumference)",
+    "BMX_L": "Body measures (BMI)",
     "BPXO_L": "Blood pressure, oscillometric readings",
     "SMQ_L": "Smoking questionnaire",
     "BPQ_L": "Blood pressure and cholesterol questionnaire",
+    "COT_L": "Serum cotinine and hydroxycotinine",
 }
 
 # Every valid SAS transport file starts with this header.
