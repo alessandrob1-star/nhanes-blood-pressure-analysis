@@ -30,12 +30,12 @@ This is a personal project that applies the topics of the course COMP-2001 Found
 
 1. **Probability.** How does the probability of hypertension change between adults with
    obesity (BMI ≥ 30) and adults with a normal BMI?
-2. **Inference.** Does mean systolic blood pressure increase with smoking intensity
-   (non-smokers, occasional smokers, daily smokers)?
+2. **Inference.** Is mean systolic blood pressure higher in active nicotine users, identified by
+   serum cotinine, than in non-exposed adults of the same age?
 3. **Linear regression.** How much of the variation in systolic blood pressure is explained by
-   age, BMI and sex?
-4. **Logistic regression.** Can hypertension be classified from age, BMI, sex and smoking
-   status?
+   age, BMI, sex, nicotine exposure and antihypertensive medication?
+4. **Logistic regression.** Can hypertension be classified from age, BMI, sex and nicotine
+   exposure?
 
 ## Data
 
@@ -51,6 +51,8 @@ National Center for Health Statistics (NCHS).
 | `BPQ_L` | Blood pressure and cholesterol questionnaire |
 | `COT_L` | Serum cotinine, an objective biomarker of nicotine exposure |
 
+The official NHANES codebooks of these files are available in [`docs/codebooks/`](docs/codebooks/).
+
 The raw data files are **not stored in this repository**. They are downloaded directly from the
 CDC website by a script (see [Setup](#setup)).
 
@@ -62,6 +64,12 @@ CDC website by a script (see [Setup](#setup)).
   population.
 - **Blood pressure value.** Systolic and diastolic blood pressure are the mean of the
   2nd and 3rd readings; participants without both readings are excluded.
+- **Nicotine exposure.** Self-reported smoking status is checked against serum cotinine. Two
+  groups are compared: non-exposed participants (cotinine ≤ 0.1 ng/mL) and active nicotine users
+  (cotinine > 20 ng/mL); participants in between are excluded from this comparison.
+- **Antihypertensive medication.** Treated participants are kept in the analysis. Medication is
+  included as a variable in the regression models, with a sensitivity analysis on untreated
+  participants.
 - **Hypertension definition.** The definition used is stated explicitly in the notebook.
 - **Not medical advice.** This project is a statistical exercise and does not provide clinical
   guidance.
@@ -70,7 +78,8 @@ CDC website by a script (see [Setup](#setup)).
 
 ```
 nhanes-blood-pressure-analysis/
-├── notebooks/        # Analysis notebook
+├── docs/codebooks/   # Official NHANES codebooks (PDF)
+├── notebooks/        # Analysis notebooks
 ├── scripts/          # Data download script
 ├── data/             # Downloaded data (not tracked by Git)
 ├── requirements.txt  # Pinned Python dependencies
