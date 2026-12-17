@@ -15,7 +15,7 @@ clinical measurements. Each method is presented in three steps:
 
 ## Context
 
-This is a personal project that applies the topics of the course COMP-2001 Foundational Mathematics (B.Sc. Computer Science, Open Institute of Technology) to real public health data: probability, statistical inference, linear algebra and regression.
+This is a personal project that applies the to real public health data: probability, statistical inference, linear algebra and regression.
 
 ## Tools
 
