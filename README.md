@@ -3,7 +3,7 @@
 > **Status:** in progress
 
 A statistical analysis of blood pressure in U.S. adults using public health data from the
-National Health and Nutrition Examination Survey (NHANES), August 2021 – August 2023.
+National Health and Nutrition Examination Survey (NHANES), August 2021 to August 2023.
 
 The project applies probability, statistical inference, linear algebra and regression to real
 clinical measurements. Each method is presented in three steps:
@@ -33,18 +33,18 @@ This is a personal project that applies the topics of the course COMP-2001 Found
 2. **Inference.** Is mean systolic blood pressure higher in active nicotine users, identified by
    serum cotinine, than in non-exposed adults of the same age?
 3. **Linear regression.** How much of the variation in systolic blood pressure is explained by
-   age, BMI, sex, nicotine exposure and antihypertensive medication?
-4. **Logistic regression.** Can hypertension be classified from age, BMI, sex and nicotine
-   exposure?
+   age, BMI, sex, race and Hispanic origin, nicotine exposure and antihypertensive medication?
+4. **Logistic regression.** Can hypertension be classified from age, BMI, sex, race and Hispanic
+   origin and nicotine exposure?
 
 ## Data
 
-Source: NHANES August 2021 – August 2023, Centers for Disease Control and Prevention (CDC),
+Source: NHANES August 2021 to August 2023, Centers for Disease Control and Prevention (CDC),
 National Center for Health Statistics (NCHS).
 
 | File | Content |
 |---|---|
-| `DEMO_L` | Demographics (age, sex) |
+| `DEMO_L` | Demographics (age, sex, race and Hispanic origin) |
 | `BMX_L` | Body measures (BMI) |
 | `BPXO_L` | Blood pressure, three oscillometric readings |
 | `SMQ_L` | Smoking questionnaire |
@@ -53,8 +53,9 @@ National Center for Health Statistics (NCHS).
 
 The official NHANES codebooks of these files are available in [`docs/codebooks/`](docs/codebooks/).
 
-The raw data files are **not stored in this repository**. They are downloaded directly from the
-CDC website by a script (see [Setup](#setup)).
+The data files are **not stored in this repository**. The raw files are downloaded directly from
+the CDC website by a script (see [Setup](#setup)). The clean dataset
+(`data/processed/analysis_sample.csv`) is created by running `notebooks/01_data_exploration.ipynb`.
 
 ## Methodological notes
 
@@ -66,11 +67,20 @@ CDC website by a script (see [Setup](#setup)).
   2nd and 3rd readings; participants without both readings are excluded.
 - **Nicotine exposure.** Self-reported smoking status is checked against serum cotinine. Two
   groups are compared: non-exposed participants (cotinine ≤ 0.1 ng/mL) and active nicotine users
-  (cotinine > 20 ng/mL); participants in between are excluded from this comparison.
-- **Antihypertensive medication.** Treated participants are kept in the analysis. Medication is
-  included as a variable in the regression models, with a sensitivity analysis on untreated
-  participants.
-- **Hypertension definition.** The definition used is stated explicitly in the notebook.
+  (cotinine > 20 ng/mL); participants in between or without a cotinine value are
+  excluded from the final sample.
+- **Antihypertensive medication.** Treated participants are kept in the analysis, except those
+  with very high values (see Final sample). Medication is included as a variable in the regression
+  models, with a sensitivity analysis on untreated participants.
+- **Hypertension definition.** A participant is classified as hypertensive if mean systolic blood
+  pressure is 130 mmHg or higher, or mean diastolic blood pressure is 80 mmHg or higher (2017
+  ACC/AHA thresholds), or if antihypertensive medication is taken.
+- **Race and Hispanic origin.** The variable (`RIDRETH3`) is included in the regression models as
+  five dummy variables, with Non-Hispanic White as the reference category.
+- **Final sample.** The final sample has 4,921 adults. 22 participants with systolic blood pressure
+  of 180 mmHg or higher despite antihypertensive medication are excluded, because they are
+  suspected of not having taken it on the day of the measurement. This is an assumption, documented
+  in the notebook.
 - **Not medical advice.** This project is a statistical exercise and does not provide clinical
   guidance.
 
@@ -81,7 +91,7 @@ nhanes-blood-pressure-analysis/
 ├── docs/codebooks/   # Official NHANES codebooks (PDF)
 ├── notebooks/        # Analysis notebooks
 ├── scripts/          # Data download script
-├── data/             # Downloaded data (not tracked by Git)
+├── data/             # Raw and processed data (not tracked by Git)
 ├── requirements.txt  # Pinned Python dependencies
 └── README.md
 ```
@@ -107,7 +117,7 @@ python scripts/download_data.py
 
 Centers for Disease Control and Prevention (CDC). National Center for Health Statistics (NCHS).
 National Health and Nutrition Examination Survey Data. Hyattsville, MD: U.S. Department of
-Health and Human Services, Centers for Disease Control and Prevention, 2021–2023.
+Health and Human Services, Centers for Disease Control and Prevention, 2021-2023.
 https://wwwn.cdc.gov/nchs/nhanes/
 
 Use of NHANES data is subject to the
@@ -117,4 +127,4 @@ individual.
 
 ## Author
 
-Alessandro Benevelli — B.Sc. Computer Science student, Open Institute of Technology (OPIT)
+Alessandro Benevelli, B.Sc. Computer Science student, Open Institute of Technology (OPIT)
