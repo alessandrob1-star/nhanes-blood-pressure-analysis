@@ -37,6 +37,20 @@ This is a personal project that applies the topics of the course COMP-2001 Found
 4. **Logistic regression.** Can hypertension be classified from age, BMI, sex, race and Hispanic
    origin and nicotine exposure?
 
+## Notebooks and results
+
+| Notebook | Content | Status |
+|---|---|---|
+| [`01_data_exploration`](notebooks/01_data_exploration.ipynb) | Data cleaning, exploration and final sample | Completed |
+| [`02_probability`](notebooks/02_probability.ipynb) | Research question 1 | Completed |
+| Statistical inference | Research question 2 | Planned |
+| Linear regression | Research question 3 | Planned |
+| Logistic regression | Research question 4 | Planned |
+
+**Research question 1.** In the analysed sample, the probability of hypertension is 65.6% among
+adults with obesity and 36.8% among adults with a normal BMI (relative risk 1.8, odds ratio 3.3).
+The estimates are unweighted and not adjusted for age.
+
 ## Data
 
 Source: NHANES August 2021 to August 2023, Centers for Disease Control and Prevention (CDC),
@@ -111,6 +125,12 @@ Download the NHANES data files (about 6 MB) into `data/raw/`:
 
 ```bash
 python scripts/download_data.py
+```
+
+Run the notebooks in numerical order. The first one creates the clean dataset used by the others:
+
+```bash
+jupyter lab
 ```
 
 ## Data citation
